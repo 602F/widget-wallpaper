@@ -2,22 +2,15 @@
 (function (App) {
   'use strict';
 
-  var themes = [
-    { value: 'gunmetal', label: 'ガンメタル' },
-    { value: 'enamel', label: '琺瑯' }
-  ];
-  var presets = [
-    { value: 'foundry', label: '鋳造所' },
-    { value: 'blueprint', label: '青焼き図面' },
-    { value: 'plaster', label: '古い漆喰' }
-  ];
+  var themes = ['gunmetal', 'enamel'];
+  var presets = ['foundry', 'blueprint', 'plaster'];
   // 背景画像だけにかけるフィルター。name は CSS の data-image-filters と対応する
   var filters = [
-    { key: 'filterFade', name: 'fade', label: '色あせ' },
-    { key: 'filterMono', name: 'mono', label: 'モノクロ' },
-    { key: 'filterDim', name: 'dim', label: '暗く' },
-    { key: 'filterVignette', name: 'vignette', label: '周辺を暗く' },
-    { key: 'filterGrain', name: 'grain', label: '粒子' }
+    { key: 'filterFade', name: 'fade' },
+    { key: 'filterMono', name: 'mono' },
+    { key: 'filterDim', name: 'dim' },
+    { key: 'filterVignette', name: 'vignette' },
+    { key: 'filterGrain', name: 'grain' }
   ];
   var enabledFilters = {};
   var root;
@@ -26,7 +19,7 @@
 
   // 未知の値が届いても表示が崩れないよう、先頭のプリセットに戻す
   function pick(items, value) {
-    return items.some(function (item) { return item.value === value; }) ? value : items[0].value;
+    return items.indexOf(value) >= 0 ? value : items[0];
   }
 
   function showImage(url) {

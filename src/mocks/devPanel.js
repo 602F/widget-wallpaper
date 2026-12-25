@@ -1,10 +1,11 @@
-/* ブラウザ確認用の切替UI。?panel=0 で非表示。操作は実機と同じ受信経路へ流す。 */
+/* ブラウザ確認用の切替UI。?panel=0 で非表示。文言は開いた時点のブラウザの言語で表示する。操作は実機と同じ受信経路へ流す。 */
 (function (App) {
   'use strict';
 
   function init(root, bridge, options) {
     if (new URLSearchParams(window.location.search).get('panel') === '0') return;
 
+    var texts = App.devPanelTexts[options.language];
     var initial = App.mockData.createProperties();
     var resetValue = initial.resetLayout.value;
 
@@ -12,6 +13,11 @@
       var properties = {};
       properties[key] = { value: value };
       bridge.mock.setProperties(properties);
+    }
+
+    // values の各値を、そのまま文言の名前としても使う
+    function toItems(values) {
+      return values.map(function (value) { return { value: value, label: texts[value] }; });
     }
 
     function addSelect(label, items, value, onChange) {
@@ -48,12 +54,12 @@
       row.className = 'dev-panel__image';
       input.type = 'file';
       input.accept = 'image/*';
-      input.setAttribute('aria-label', '背景画像');
+      input.setAttribute('aria-label', texts.image);
       input.addEventListener('change', function () {
         if (input.files[0]) setProperty('backgroundImage', URL.createObjectURL(input.files[0]));
       });
       clear.type = 'button';
-      clear.textContent = '画像を解除';
+      clear.textContent = texts.clearImage;
       clear.addEventListener('click', function () {
         input.value = '';
         setProperty('backgroundImage', '');
@@ -62,7 +68,7 @@
       body.append(row);
     }
 
-    function addToggles(items, legend) {
+    function addToggles(keys, legend) {
       var toggles = document.createElement(legend ? 'fieldset' : 'div');
       toggles.className = 'dev-panel__toggles';
       if (legend) {
@@ -70,13 +76,13 @@
         title.textContent = legend;
         toggles.append(title);
       }
-      items.forEach(function (item) {
+      keys.forEach(function (key) {
         var label = document.createElement('label');
         var input = document.createElement('input');
         input.type = 'checkbox';
-        input.checked = initial[item.key].value;
-        input.addEventListener('change', function () { setProperty(item.key, input.checked); });
-        label.append(input, item.label);
+        input.checked = initial[key].value;
+        input.addEventListener('change', function () { setProperty(key, input.checked); });
+        label.append(input, texts[key]);
         toggles.append(label);
       });
       body.append(toggles);
@@ -86,40 +92,31 @@
     var summary = document.createElement('summary');
     var body = document.createElement('div');
     details.open = !window.matchMedia('(orientation: portrait)').matches;
-    summary.textContent = '確認用パネル';
+    // 壁紙の言語を切り替えても、パネルの言語は変えない
+    root.lang = document.documentElement.lang;
+    root.setAttribute('aria-label', texts.panel);
+    summary.textContent = texts.panel;
     body.className = 'dev-panel__body';
     details.append(summary, body);
 
-    addSelect('言語', options.languages, options.language, bridge.mock.setLanguage);
-    addPropertySelect('テーマ', options.themes, 'themePreset');
-    addPropertyRange('透明度', 'panelTransparency');
-    addPropertyRange('ぼかし', 'panelBlur');
-    addPropertySelect('背景', options.backgrounds, 'bgPreset');
+    addPropertySelect(texts.language, [{ value: 'auto', label: texts.languageAuto }].concat(options.languages), 'language');
+    addPropertySelect(texts.theme, toItems(options.themes), 'themePreset');
+    addPropertyRange(texts.transparency, 'panelTransparency');
+    addPropertyRange(texts.blur, 'panelBlur');
+    addPropertySelect(texts.background, toItems(options.backgrounds), 'bgPreset');
     addImagePicker();
-    addToggles(options.imageFilters, '画像フィルター');
-    addPropertySelect('予定の範囲', options.ranges, 'calendarRange');
-    addSelect('予定の取得', [
-      { value: 'ok', label: '正常' },
-      { value: 'empty', label: '予定0件' },
-      { value: 'offline', label: 'オフライン' },
-      { value: 'unconfigured', label: 'URL未入力' }
-    ], 'ok', bridge.mock.setFetchState);
-    addSelect('メディア', App.mockData.mediaTracks.map(function (track, index) {
-      return { value: String(index), label: track.label };
+    addToggles(options.imageFilters, texts.filters);
+    addPropertySelect(texts.range, options.ranges, 'calendarRange');
+    addSelect(texts.fetch, toItems(['ok', 'empty', 'offline', 'unconfigured']), 'ok', bridge.mock.setFetchState);
+    addSelect(texts.media, App.mockData.mediaTracks.map(function (track, index) {
+      return { value: String(index), label: texts[track.name] };
     }), '0', function (value) { bridge.mock.playMedia(Number(value)); });
 
-    addToggles([
-      { key: 'showClock', label: '時計' },
-      { key: 'showCalendar', label: '予定' },
-      { key: 'showMedia', label: 'メディア' },
-      { key: 'showHelp', label: '使い方' },
-      { key: 'lockLayout', label: '配置を固定' },
-      { key: 'textShadow', label: '文字の影' }
-    ]);
+    addToggles(['showClock', 'showCalendar', 'showMedia', 'showHelp', 'lockLayout', 'textShadow']);
 
     var reset = document.createElement('button');
     reset.type = 'button';
-    reset.textContent = '配置とサイズをリセット';
+    reset.textContent = texts.reset;
     reset.addEventListener('click', function () {
       resetValue = !resetValue;
       setProperty('resetLayout', resetValue);

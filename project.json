@@ -6,50 +6,63 @@
   "preview": "preview.jpg",
   "general": {
     "properties": {
-      "icalUrl": {
+      "language": {
         "order": 0,
+        "text": "user_language",
+        "type": "combo",
+        "options": [
+          { "label": "user_language_auto", "value": "auto" },
+          { "label": "日本語", "value": "ja-jp" },
+          { "label": "English", "value": "en-us" },
+          { "label": "简体中文", "value": "zh-chs" },
+          { "label": "한국어", "value": "ko-kr" }
+        ],
+        "value": "auto"
+      },
+      "icalUrl": {
+        "order": 1,
         "text": "user_icalurl",
         "type": "textinput",
         "value": ""
       },
       "showHelp": {
-        "order": 1,
+        "order": 2,
         "text": "user_showhelp",
         "type": "bool",
         "value": true
       },
       "groupWidgets": {
-        "order": 2,
+        "order": 3,
         "text": "user_groupwidgets",
         "type": "group",
         "value": ""
       },
       "showClock": {
-        "order": 3,
+        "order": 4,
         "text": "user_showclock",
         "type": "bool",
         "value": true
       },
       "showCalendar": {
-        "order": 4,
+        "order": 5,
         "text": "user_showcalendar",
         "type": "bool",
         "value": true
       },
       "showMedia": {
-        "order": 5,
+        "order": 6,
         "text": "user_showmedia",
         "type": "bool",
         "value": true
       },
       "groupCalendar": {
-        "order": 6,
+        "order": 7,
         "text": "user_groupcalendar",
         "type": "group",
         "value": ""
       },
       "calendarRange": {
-        "order": 7,
+        "order": 8,
         "text": "user_calendarrange",
         "type": "combo",
         "options": [
@@ -62,7 +75,7 @@
         "value": "week"
       },
       "refreshMinutes": {
-        "order": 8,
+        "order": 9,
         "text": "user_refreshminutes",
         "type": "slider",
         "min": 15,
@@ -71,13 +84,13 @@
         "value": 30
       },
       "groupDesign": {
-        "order": 9,
+        "order": 10,
         "text": "user_groupdesign",
         "type": "group",
         "value": ""
       },
       "themePreset": {
-        "order": 10,
+        "order": 11,
         "text": "user_themepreset",
         "type": "combo",
         "options": [
@@ -87,7 +100,7 @@
         "value": "gunmetal"
       },
       "panelTransparency": {
-        "order": 11,
+        "order": 12,
         "text": "user_paneltransparency",
         "type": "slider",
         "min": 0,
@@ -96,7 +109,7 @@
         "value": 10
       },
       "panelBlur": {
-        "order": 12,
+        "order": 13,
         "text": "user_panelblur",
         "type": "slider",
         "min": 0,
@@ -105,19 +118,19 @@
         "value": 0
       },
       "textShadow": {
-        "order": 13,
+        "order": 14,
         "text": "user_textshadow",
         "type": "bool",
         "value": true
       },
       "groupBackground": {
-        "order": 14,
+        "order": 15,
         "text": "user_groupbackground",
         "type": "group",
         "value": ""
       },
       "bgPreset": {
-        "order": 15,
+        "order": 16,
         "text": "user_bgpreset",
         "type": "combo",
         "options": [
@@ -128,61 +141,61 @@
         "value": "foundry"
       },
       "backgroundImage": {
-        "order": 16,
+        "order": 17,
         "text": "user_backgroundimage",
         "type": "file",
         "value": ""
       },
       "groupFilters": {
-        "order": 17,
+        "order": 18,
         "text": "user_groupfilters",
         "type": "group",
         "value": ""
       },
       "filterFade": {
-        "order": 18,
+        "order": 19,
         "text": "user_filterfade",
         "type": "bool",
         "value": false
       },
       "filterMono": {
-        "order": 19,
+        "order": 20,
         "text": "user_filtermono",
         "type": "bool",
         "value": false
       },
       "filterDim": {
-        "order": 20,
+        "order": 21,
         "text": "user_filterdim",
         "type": "bool",
         "value": false
       },
       "filterVignette": {
-        "order": 21,
+        "order": 22,
         "text": "user_filtervignette",
         "type": "bool",
         "value": false
       },
       "filterGrain": {
-        "order": 22,
+        "order": 23,
         "text": "user_filtergrain",
         "type": "bool",
         "value": false
       },
       "groupLayout": {
-        "order": 23,
+        "order": 24,
         "text": "user_grouplayout",
         "type": "group",
         "value": ""
       },
       "lockLayout": {
-        "order": 24,
+        "order": 25,
         "text": "user_locklayout",
         "type": "bool",
         "value": false
       },
       "resetLayout": {
-        "order": 25,
+        "order": 26,
         "text": "user_resetlayout",
         "type": "bool",
         "value": false
@@ -190,6 +203,8 @@
     },
     "localization": {
       "ja-jp": {
+        "user_language": "壁紙の言語（Language）",
+        "user_language_auto": "自動（Wallpaper Engineと同じ）",
         "user_icalurl": "GoogleカレンダーのiCal URL（非公開URL）",
         "user_showhelp": "使い方を表示",
         "user_groupwidgets": "表示するウィジェット",
@@ -228,6 +243,8 @@
         "user_bgpreset_plaster": "古い漆喰"
       },
       "en-us": {
+        "user_language": "Wallpaper language",
+        "user_language_auto": "Automatic (same as Wallpaper Engine)",
         "user_icalurl": "Google Calendar iCal URL (secret address)",
         "user_showhelp": "Show how to use",
         "user_groupwidgets": "Widgets to show",
@@ -266,6 +283,8 @@
         "user_bgpreset_plaster": "Old plaster"
       },
       "zh-chs": {
+        "user_language": "壁纸语言（Language）",
+        "user_language_auto": "自动（与 Wallpaper Engine 相同）",
         "user_icalurl": "Google 日历的 iCal 网址（私密地址）",
         "user_showhelp": "显示使用说明",
         "user_groupwidgets": "显示的小组件",
@@ -304,6 +323,8 @@
         "user_bgpreset_plaster": "旧灰泥"
       },
       "ko-kr": {
+        "user_language": "배경화면 언어(Language)",
+        "user_language_auto": "자동(Wallpaper Engine과 동일)",
         "user_icalurl": "Google 캘린더 iCal URL(비공개 주소)",
         "user_showhelp": "사용 방법 표시",
         "user_groupwidgets": "표시할 위젯",

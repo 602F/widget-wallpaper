@@ -38,7 +38,7 @@
     App.media.refresh();
   }
 
-  i18n.setLanguage(navigator.language); // Wallpaper Engine から言語が届くまでと、ブラウザでの確認用
+  i18n.setLanguage(navigator.language); // ブリッジから言語が届くまでの表示用
   App.background.init(document.documentElement, document.getElementById('background'));
   App.clock.init(widgets.showClock);
   layout.init(document.getElementById('stage'), Object.values(widgets));
@@ -71,11 +71,11 @@
   App.devPanel.init(document.getElementById('dev-panel'), bridge, {
     themes: App.background.themes,
     backgrounds: App.background.presets,
-    imageFilters: App.background.filters,
+    imageFilters: App.background.filters.map(function (filter) { return filter.key; }),
     ranges: App.calendar.ranges.map(function (range) {
       return { value: range.value, label: i18n.t('range_' + range.value) };
     }),
     languages: i18n.languages,
-    language: i18n.getLanguage()
+    language: i18n.getLanguage() // パネルの文言に使う。この時点ではブラウザの言語
   });
 })(window.WallpaperApp = window.WallpaperApp || {});

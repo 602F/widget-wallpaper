@@ -11,7 +11,7 @@ A wallpaper for [Wallpaper Engine](https://www.wallpaperengine.io/) that puts a 
 - **Media**: shows the title, artist, artwork and playback position of what is playing.
 - **Appearance**: has two themes and three backgrounds, and you can use your own image as the background.
 
-The wallpaper is available in English, Japanese, Simplified Chinese and Korean.
+The wallpaper is available in English, Japanese, Simplified Chinese and Korean. It follows the language of Wallpaper Engine by default, and you can choose another one with **Wallpaper language** in the settings.
 
 > [!IMPORTANT]
 > Treat the secret address that the calendar uses like a password. Anyone who has it can read the events in your calendar. See [Before you use it](#before-you-use-it) for details.
@@ -77,7 +77,8 @@ Select this wallpaper in Wallpaper Engine to see its settings. Click a group hea
 
 | Group | Setting | Description |
 | --- | --- | --- |
-| (top) | Google Calendar iCal URL | The address your events are loaded from |
+| (top) | Wallpaper language | Automatic, 日本語, English, 简体中文 or 한국어 |
+| | Google Calendar iCal URL | The address your events are loaded from |
 | | Show how to use | Shows the card that explains each setting |
 | Widgets to show | Clock, Calendar, Media | Shows or hides each card |
 | Calendar | View | Today, 3 Days, Week, Month or Schedule |
@@ -148,7 +149,7 @@ You can check the wallpaper with sample events and media without Wallpaper Engin
 python -m http.server 8000
 ```
 
-Use the panel on the screen (in Japanese) to switch the language, the theme and states such as connection errors. The first menu, 言語, changes the language. To hide the panel, open `http://localhost:8000/?panel=0`.
+Use the **Preview panel** on the screen to switch the language, the theme and states such as connection errors. The panel itself is shown in the language of your browser. To hide the panel, open `http://localhost:8000/?panel=0`.
 
 To apply your changes to Wallpaper Engine, run `tools\install-wallpaper.ps1` again.
 

@@ -61,6 +61,8 @@
 
         help: '使い方',
         helpLead: 'Wallpaper Engineの設定で変えられる項目',
+        helpLanguage: '壁紙の言語',
+        helpLanguageText: '壁紙に表示する言語を選びます',
         helpCalendarUrl: 'iCal URL',
         helpCalendarUrlText: 'Googleカレンダーの非公開URLを貼ると、予定が出ます',
         helpShow: '使い方を表示',
@@ -131,6 +133,8 @@
 
         help: 'How to use',
         helpLead: 'What you can change in the Wallpaper Engine settings',
+        helpLanguage: 'Wallpaper language',
+        helpLanguageText: 'Choose the language shown on the wallpaper',
         helpCalendarUrl: 'iCal URL',
         helpCalendarUrlText: 'Paste your Google Calendar secret address to show your events',
         helpShow: 'Show how to use',
@@ -201,6 +205,8 @@
 
         help: '使用说明',
         helpLead: '可在 Wallpaper Engine 设置中更改的项目',
+        helpLanguage: '壁纸语言',
+        helpLanguageText: '选择壁纸上显示的语言',
         helpCalendarUrl: 'iCal 网址',
         helpCalendarUrlText: '粘贴 Google 日历的私密地址，即可显示日程',
         helpShow: '显示使用说明',
@@ -271,6 +277,8 @@
 
         help: '사용 방법',
         helpLead: 'Wallpaper Engine 설정에서 바꿀 수 있는 항목',
+        helpLanguage: '배경화면 언어',
+        helpLanguageText: '배경화면에 표시할 언어를 선택합니다',
         helpCalendarUrl: 'iCal URL',
         helpCalendarUrlText: 'Google 캘린더의 비공개 주소를 붙여넣으면 일정이 표시됩니다',
         helpShow: '사용 방법 표시',

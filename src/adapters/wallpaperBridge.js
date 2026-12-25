@@ -51,7 +51,7 @@
 
   // 付属サンプルのプロパティ名はすべて小文字のため、大文字・小文字の違いを区別せずに受け取る
   var PROPERTY_NAMES = {};
-  Object.keys(SETTING_NORMALIZERS).concat('icalUrl', 'resetLayout').forEach(function (name) {
+  Object.keys(SETTING_NORMALIZERS).concat('icalUrl', 'resetLayout', 'language').forEach(function (name) {
     PROPERTY_NAMES[name.toLowerCase()] = name;
   });
 
@@ -64,7 +64,9 @@
   var icalUrl = ''; // 秘密情報。通知、保存、ログ出力をしない
   var lastReset; // undefined は未受信
   var hasProperties = false; // 実機の設定を受信したか
-  var language = ''; // Wallpaper Engine の表示言語（'ja-jp' など）。空は未受信
+  var systemLanguage = navigator.language; // Wallpaper Engine の表示言語（'ja-jp' など）。届くまではブラウザの言語
+  var languageSetting = 'auto'; // 設定で選んだ言語。'auto' は systemLanguage に合わせる
+  var language = ''; // 実際に使う言語。空は未通知
 
   function createEmptyMedia() {
     return {
@@ -115,6 +117,9 @@
         // 初回受信は基準値として覚えるだけで、以降の変化をトリガーとする
         reset = lastReset !== undefined && lastReset !== toBool(value);
         lastReset = toBool(value);
+      } else if (key === 'language') {
+        languageSetting = toText(value) || 'auto';
+        updateLanguage();
       }
     });
 
@@ -183,9 +188,10 @@
       : { position: null, duration: null });
   }
 
-  function receiveLanguage(value) {
-    if (!value || value === language) return;
-    language = value;
+  function updateLanguage() {
+    var next = languageSetting === 'auto' ? systemLanguage : languageSetting;
+    if (!next || next === language) return;
+    language = next;
     emit('language', language);
   }
 
@@ -207,7 +213,8 @@
     // 起動時と、Wallpaper Engine の全体設定が変わったときに届く
     applyGeneralProperties: function (properties) {
       goLive();
-      receiveLanguage(toText(properties.language));
+      systemLanguage = toText(properties.language) || systemLanguage;
+      updateLanguage();
     },
     applyUserProperties: function (properties) {
       var isFirst = !hasProperties;
@@ -295,9 +302,6 @@
       // properties は applyUserProperties と同じ { key: { value } } 形式
       setProperties: function (properties) {
         if (mode === 'mock') receiveProperties(properties);
-      },
-      setLanguage: function (value) {
-        if (mode === 'mock') receiveLanguage(value);
       },
       playMedia: playMockMedia,
       setFetchState: function (state) {

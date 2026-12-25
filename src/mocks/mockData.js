@@ -4,6 +4,7 @@
 
   function createProperties() {
     return {
+      language: { value: 'auto' },
       icalUrl: { value: '' },
       refreshMinutes: { value: 30 },
       backgroundImage: { value: '' },
@@ -96,17 +97,17 @@
     return 'data:image/svg+xml,' + encodeURIComponent(svg);
   }
 
-  // playback.state: 0 = 停止、1 = 再生中、2 = 一時停止
+  // name: 確認用パネルの文言の名前。playback.state: 0 = 停止、1 = 再生中、2 = 一時停止
   var mediaTracks = [
     {
-      label: '再生中',
+      name: 'playing',
       properties: { title: '夜間操業', artist: '架空電機音楽部', albumTitle: '第二工場', contentType: 'music' },
       thumbnail: { thumbnail: createArtwork('#b9472a', '#ecdfc2') },
       playback: { state: 1 },
       timeline: { position: 84, duration: 227 }
     },
     {
-      label: '一時停止・長い曲名',
+      name: 'pausedLong',
       properties: {
         title: '港湾地区の古い倉庫で録音された、雨音と発電機のための長い長い即興演奏 第2部（リマスター版）',
         artist: 'The Imaginary Harbour Ensemble', albumTitle: 'Field Notes', contentType: 'music'
@@ -116,14 +117,14 @@
       timeline: { position: 1510, duration: 4215 }
     },
     {
-      label: '画像・再生位置なし',
+      name: 'noArtwork',
       properties: { title: '作業用ライブ配信', artist: '見本チャンネル', albumTitle: '', contentType: 'video' },
       thumbnail: { thumbnail: '' },
       playback: { state: 1 },
       timeline: null
     },
     {
-      label: '停止',
+      name: 'stopped',
       properties: { title: '', artist: '', albumTitle: '', contentType: '' },
       thumbnail: { thumbnail: '' },
       playback: { state: 0 },
