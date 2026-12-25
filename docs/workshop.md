@@ -4,14 +4,7 @@ Steamワークショップの公開ページに貼り付ける文章です。`[b
 
 英語を基本の文章にし、日本語、中国語（簡体字）、韓国語は言語別の文章として登録する想定です。
 
-GitHubで公開したら、各言語の最後に次の行を足します。URLは実際のものに置き換えます。
-
-| 言語 | 足す行 |
-| --- | --- |
-| 英語 | `Source code and detailed guide: （URL）` |
-| 日本語 | `ソースコードと詳しい使い方: （URL）` |
-| 中国語（簡体字） | `源代码和详细说明：（URL）` |
-| 韓国語 | `소스 코드와 자세한 사용 방법: （URL）` |
+説明文の最後にGitHubへのリンクがあります。ワークショップで公開する前に、GitHubのリポジトリを公開（Public）にしておきます。
 
 ## 英語
 
@@ -51,6 +44,8 @@ A clock, your Google Calendar events and the media you are playing, right on you
 [*]Some events are stored unencrypted on your computer so they can be shown offline. Other web wallpapers used on the same monitor can read them, so do not combine this with web wallpapers you do not trust.
 [*]Changes to your calendar may take a while to appear. This wallpaper cannot add or edit events.
 [/list]
+
+Source code and detailed guide: https://github.com/602F/widget-wallpaper
 
 This is an unofficial wallpaper and is not affiliated with Google.
 ```
@@ -94,6 +89,8 @@ This is an unofficial wallpaper and is not affiliated with Google.
 [*]予定の変更は、すぐに反映されないことがあります。この壁紙から予定の追加や変更はできません。
 [/list]
 
+ソースコードと詳しい使い方: https://github.com/602F/widget-wallpaper
+
 個人が作成した非公式の壁紙で、Googleとは関係ありません。
 ```
 
@@ -136,6 +133,8 @@ This is an unofficial wallpaper and is not affiliated with Google.
 [*]日程的更改可能不会立即显示。此壁纸无法添加或修改日程。
 [/list]
 
+源代码和详细说明：https://github.com/602F/widget-wallpaper
+
 这是个人制作的非官方壁纸，与 Google 无关。
 ```
 
@@ -177,6 +176,8 @@ This is an unofficial wallpaper and is not affiliated with Google.
 [*]오프라인에서도 표시할 수 있도록 일정 일부를 암호화하지 않고 PC에 저장합니다. 같은 모니터에서 사용하는 다른 웹 배경화면도 읽을 수 있으므로 신뢰할 수 없는 웹 배경화면과 함께 사용하지 마세요.
 [*]일정 변경 사항이 바로 표시되지 않을 수 있습니다. 이 배경화면에서는 일정을 추가하거나 수정할 수 없습니다.
 [/list]
+
+소스 코드와 자세한 사용 방법: https://github.com/602F/widget-wallpaper
 
 개인이 만든 비공식 배경화면이며 Google과 관련이 없습니다.
 ```
