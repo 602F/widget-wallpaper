@@ -23,6 +23,17 @@ The wallpaper is available in English, Japanese, Simplified Chinese and Korean. 
 
 ## Installation
 
+### From the Steam Workshop (recommended)
+
+1. Open the [Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3863221333) and click **Subscribe**.
+2. In Wallpaper Engine, open **Installed** and select "Widget Wallpaper - Clock, Google Calendar & Media".
+
+Steam installs updates automatically.
+
+### From GitHub
+
+Use this if you want to modify the wallpaper.
+
 1. Download this repository and extract it.
 2. Open PowerShell in the extracted folder and run the following command. It copies the wallpaper to `projects\myprojects\widget-wallpaper` in your Wallpaper Engine folder.
 

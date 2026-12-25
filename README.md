@@ -21,6 +21,17 @@
 
 ## 導入
 
+### Steamワークショップから入れる（おすすめ）
+
+1. [Steamワークショップのページ](https://steamcommunity.com/sharedfiles/filedetails/?id=3863221333)を開き、「サブスクライブ」を押します。
+2. Wallpaper Engineの「インストール済み」で「Widget Wallpaper - Clock, Google Calendar & Media」を選びます。
+
+更新があると、Steamが自動で新しい版にします。
+
+### GitHubから入れる
+
+自分で改造したい場合は、こちらを使います。
+
 1. このリポジトリをダウンロードして展開します。
 2. 展開したフォルダーでPowerShellを開き、次のコマンドを実行します。壁紙のファイルが、Wallpaper Engineの `projects\myprojects\widget-wallpaper` にコピーされます。
 
