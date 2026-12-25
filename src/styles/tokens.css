@@ -1,0 +1,147 @@
+/*
+ * 見た目の調整はこのファイルで行う。
+ * サイズはすべてrem。基準の文字サイズを画面の短辺に合わせるため、
+ * 横・縦や解像度が変わっても全体が同じ比率で伸縮する（短辺1080pxで約16px）。
+ */
+:root {
+  --base-size: clamp(9px, 1.48vmin, 40px);
+
+  --font-ui: "Bahnschrift", "BIZ UDPGothic", "Yu Gothic UI", sans-serif;
+  --font-numeric: "Bahnschrift", "Yu Gothic UI", sans-serif;
+  --text-min: max(12px, 0.85rem); /* 画面上での文字の最小サイズ。カードを縮めても下回らない */
+  --text-drop: 0.1em; /* 枠の中の文字を下げる量。フォントの上下の余白の差で、文字が上に寄るのを補正する */
+  --size-small: 0.85rem;
+  --size-body: 1.05rem;
+  --size-heading: 1.4rem;
+  --size-date: 1.7rem; /* タイムラインの日付 */
+  --text-clock: 15rem; /* 上限。カードの幅に収まる大きさまで自動で縮む */
+
+  --stage-margin: 4rem;
+  --stage-gap: 2.5rem;
+  --widget-padding: 1.6rem;
+  --widget-radius: 0.35rem;
+  --clock-width: 38rem;
+  --media-width: 38rem;
+  --calendar-width: 60rem;
+  --calendar-height: 52rem; /* 表示範囲を切り替えても変わらない高さ */
+  --portrait-width: 56rem;
+  --help-width: 44rem;
+
+  --grain-opacity: 0.16;
+
+  /* 背景画像フィルターの強さ。ON/OFFは設定で切り替える */
+  --image-fade: sepia(0.35) saturate(0.75) contrast(0.92);
+  --image-mono: grayscale(1);
+  --image-dim: brightness(0.6);
+  --image-vignette: radial-gradient(ellipse at center, transparent 45%, rgb(0 0 0 / 0.7) 115%);
+  --image-grain-opacity: 0.2;
+
+  /* カードの透け具合とぼかし。実際の値は設定のスライダーから background.js が上書きする */
+  --panel-opacity: 0.9;
+  --panel-blur: 0; /* 0〜1。1で --panel-blur-max になる */
+  --panel-blur-max: 2.4rem;
+  --panel-filter: none;
+  --color-panel: rgb(var(--color-panel-rgb) / var(--panel-opacity));
+
+  /*
+   * 透けたカードの上でも補助の文字を読めるようにする、色の補正の強さ（0〜1）。
+   * 透明度10%までは0で、60%以上で1になる。
+   */
+  --text-boost: clamp(0, (0.9 - var(--panel-opacity)) * 2, 1);
+  /* 補助の文字を主な文字の色へ近づける（最大80%） */
+  --color-muted: color-mix(in srgb, var(--color-text) calc(var(--text-boost) * 80%), var(--color-muted-base));
+  /* 文字のまわりに、カードと同じ色の影を、透明度によらず同じ濃さで付ける。同じ影を重ねるほど濃くなる */
+  --halo-strength: 0.45; /* 影の濃さ（0〜1）。0で影なし */
+  --color-halo: rgb(var(--color-panel-rgb) / var(--halo-strength));
+  --text-halo:
+    0 0 0.35rem var(--color-halo), 0 0 0.5rem var(--color-halo), 0 0 0.5rem var(--color-halo),
+    0 0 0.8rem var(--color-halo), 0 0 0.8rem var(--color-halo), 0 0 var(--halo-size) var(--color-halo);
+  --halo-size: 1.2rem; /* 影が広がる幅。文字を省略する枠も、この幅だけ外側まで影を描く */
+
+  /* テーマごとに上書きできる質感の既定値 */
+  --screw-display: block;
+  --inner-radius: 0;
+  --plate-radius: 0.15rem;
+  --color-on-accent: var(--color-plate-text);
+}
+
+/* 中国語と韓国語の字形に合わせる。言語は i18n.js が html の lang に設定する */
+:root:lang(zh) { --font-ui: "Bahnschrift", "Microsoft YaHei UI", sans-serif; }
+:root:lang(ko) { --font-ui: "Bahnschrift", "Malgun Gothic", sans-serif; }
+
+/*
+ * 実際に使う文字サイズ。カードは scale で縮むため、その分を割り戻した --text-floor を下限にして、
+ * 画面上で --text-min を下回らないようにする。--sized-scale は layoutManager が設定する。
+ */
+body, .widget {
+  --text-floor: var(--text-min);
+  --text-small: max(var(--size-small), var(--text-floor));
+  --text-body: max(var(--size-body), var(--text-floor));
+  --text-heading: max(var(--size-heading), var(--text-floor));
+  --text-date: max(var(--size-date), var(--text-floor));
+}
+.widget.is-sized { --text-floor: calc(var(--text-min) / var(--sized-scale, 1)); }
+
+/* 設定で文字の影をOFFにしたとき。補助の文字の色の補正は残す */
+.is-text-shadow-off { --halo-strength: 0; }
+
+/* ぼかしが0のときは filter 自体を外し、描画の負荷をなくす */
+.has-panel-blur { --panel-filter: blur(calc(var(--panel-blur) * var(--panel-blur-max))); }
+
+/* ガンメタル: 塗装の擦れた計器盤 */
+[data-theme="gunmetal"] {
+  --color-panel-rgb: 30 34 34;
+  --color-panel-edge: #59605c;
+  --color-panel-shine: rgb(226 226 205 / 0.14);
+  --color-text: #e6dfca;
+  --color-muted-base: #a6a593;
+  --color-line: rgb(214 207 180 / 0.2);
+  --color-accent: #f08a3c;
+  --color-plate: #d9cda9;
+  --color-plate-text: #24231d;
+  --color-well: rgb(10 13 13 / 0.5);
+  --color-block: rgb(66 74 71 / 0.95);
+}
+
+/* 琺瑯: 黄ばんだ白いパネルと錆 */
+[data-theme="enamel"] {
+  --color-panel-rgb: 222 213 188;
+  --color-panel-edge: #8b7f63;
+  --color-panel-shine: rgb(255 252 236 / 0.7);
+  --color-text: #29302f;
+  --color-muted-base: #5c5d50;
+  --color-line: rgb(48 50 42 / 0.24);
+  --color-accent: #a63a1d;
+  --color-plate: #2f4a48;
+  --color-plate-text: #ece3c9;
+  --color-on-accent: #fff6e0;
+  --color-well: rgb(80 70 45 / 0.14);
+  --color-block: rgb(196 184 152 / 0.95);
+}
+
+/* 背景プリセット */
+[data-preset="foundry"] {
+  background-color: #1d2221;
+  background-image:
+    radial-gradient(ellipse at 72% 108%, rgb(211 96 34 / 0.62), transparent 52%),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.34) 0 0.25rem, transparent 0.25rem 11rem),
+    linear-gradient(180deg, #33403e, #191c1b 75%);
+}
+
+[data-preset="blueprint"] {
+  background-color: #1f4b5c;
+  background-image:
+    repeating-linear-gradient(0deg, rgb(218 232 222 / 0.17) 0 1px, transparent 1px 10rem),
+    repeating-linear-gradient(90deg, rgb(218 232 222 / 0.17) 0 1px, transparent 1px 10rem),
+    repeating-linear-gradient(0deg, rgb(218 232 222 / 0.06) 0 1px, transparent 1px 2rem),
+    repeating-linear-gradient(90deg, rgb(218 232 222 / 0.06) 0 1px, transparent 1px 2rem),
+    radial-gradient(ellipse at 40% 30%, #2f6678, #193d4c);
+}
+
+[data-preset="plaster"] {
+  background-color: #9b9379;
+  background-image:
+    radial-gradient(ellipse at 15% 85%, rgb(104 67 37 / 0.5), transparent 42%),
+    radial-gradient(ellipse at 88% 12%, rgb(232 222 190 / 0.6), transparent 48%),
+    linear-gradient(180deg, transparent 68%, rgb(52 73 66 / 0.85) 68% 100%);
+}

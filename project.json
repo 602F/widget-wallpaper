@@ -1,0 +1,346 @@
+{
+  "title": "ウィジェット壁紙",
+  "description": "時計、Googleカレンダーの予定、再生中のメディアを表示する壁紙",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "general": {
+    "properties": {
+      "icalUrl": {
+        "order": 0,
+        "text": "user_icalurl",
+        "type": "textinput",
+        "value": ""
+      },
+      "showHelp": {
+        "order": 1,
+        "text": "user_showhelp",
+        "type": "bool",
+        "value": true
+      },
+      "groupWidgets": {
+        "order": 2,
+        "text": "user_groupwidgets",
+        "type": "group",
+        "value": ""
+      },
+      "showClock": {
+        "order": 3,
+        "text": "user_showclock",
+        "type": "bool",
+        "value": true
+      },
+      "showCalendar": {
+        "order": 4,
+        "text": "user_showcalendar",
+        "type": "bool",
+        "value": true
+      },
+      "showMedia": {
+        "order": 5,
+        "text": "user_showmedia",
+        "type": "bool",
+        "value": true
+      },
+      "groupCalendar": {
+        "order": 6,
+        "text": "user_groupcalendar",
+        "type": "group",
+        "value": ""
+      },
+      "calendarRange": {
+        "order": 7,
+        "text": "user_calendarrange",
+        "type": "combo",
+        "options": [
+          { "label": "user_calendarrange_today", "value": "today" },
+          { "label": "user_calendarrange_3days", "value": "3days" },
+          { "label": "user_calendarrange_week", "value": "week" },
+          { "label": "user_calendarrange_month", "value": "month" },
+          { "label": "user_calendarrange_schedule", "value": "schedule" }
+        ],
+        "value": "week"
+      },
+      "refreshMinutes": {
+        "order": 8,
+        "text": "user_refreshminutes",
+        "type": "slider",
+        "min": 15,
+        "max": 60,
+        "fraction": false,
+        "value": 30
+      },
+      "groupDesign": {
+        "order": 9,
+        "text": "user_groupdesign",
+        "type": "group",
+        "value": ""
+      },
+      "themePreset": {
+        "order": 10,
+        "text": "user_themepreset",
+        "type": "combo",
+        "options": [
+          { "label": "user_themepreset_gunmetal", "value": "gunmetal" },
+          { "label": "user_themepreset_enamel", "value": "enamel" }
+        ],
+        "value": "gunmetal"
+      },
+      "panelTransparency": {
+        "order": 11,
+        "text": "user_paneltransparency",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "fraction": false,
+        "value": 10
+      },
+      "panelBlur": {
+        "order": 12,
+        "text": "user_panelblur",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "fraction": false,
+        "value": 0
+      },
+      "textShadow": {
+        "order": 13,
+        "text": "user_textshadow",
+        "type": "bool",
+        "value": true
+      },
+      "groupBackground": {
+        "order": 14,
+        "text": "user_groupbackground",
+        "type": "group",
+        "value": ""
+      },
+      "bgPreset": {
+        "order": 15,
+        "text": "user_bgpreset",
+        "type": "combo",
+        "options": [
+          { "label": "user_bgpreset_foundry", "value": "foundry" },
+          { "label": "user_bgpreset_blueprint", "value": "blueprint" },
+          { "label": "user_bgpreset_plaster", "value": "plaster" }
+        ],
+        "value": "foundry"
+      },
+      "backgroundImage": {
+        "order": 16,
+        "text": "user_backgroundimage",
+        "type": "file",
+        "value": ""
+      },
+      "groupFilters": {
+        "order": 17,
+        "text": "user_groupfilters",
+        "type": "group",
+        "value": ""
+      },
+      "filterFade": {
+        "order": 18,
+        "text": "user_filterfade",
+        "type": "bool",
+        "value": false
+      },
+      "filterMono": {
+        "order": 19,
+        "text": "user_filtermono",
+        "type": "bool",
+        "value": false
+      },
+      "filterDim": {
+        "order": 20,
+        "text": "user_filterdim",
+        "type": "bool",
+        "value": false
+      },
+      "filterVignette": {
+        "order": 21,
+        "text": "user_filtervignette",
+        "type": "bool",
+        "value": false
+      },
+      "filterGrain": {
+        "order": 22,
+        "text": "user_filtergrain",
+        "type": "bool",
+        "value": false
+      },
+      "groupLayout": {
+        "order": 23,
+        "text": "user_grouplayout",
+        "type": "group",
+        "value": ""
+      },
+      "lockLayout": {
+        "order": 24,
+        "text": "user_locklayout",
+        "type": "bool",
+        "value": false
+      },
+      "resetLayout": {
+        "order": 25,
+        "text": "user_resetlayout",
+        "type": "bool",
+        "value": false
+      }
+    },
+    "localization": {
+      "ja-jp": {
+        "user_icalurl": "GoogleカレンダーのiCal URL（非公開URL）",
+        "user_showhelp": "使い方を表示",
+        "user_groupwidgets": "表示するウィジェット",
+        "user_showclock": "時計",
+        "user_showcalendar": "予定",
+        "user_showmedia": "メディア",
+        "user_groupcalendar": "予定",
+        "user_calendarrange": "表示範囲",
+        "user_refreshminutes": "更新間隔（分）",
+        "user_groupdesign": "ウィジェットの見た目",
+        "user_themepreset": "テーマ",
+        "user_paneltransparency": "背景の透明度（%）",
+        "user_panelblur": "背後のぼかし（%、透明度を上げると見える）",
+        "user_textshadow": "文字の影",
+        "user_groupbackground": "壁紙の背景",
+        "user_bgpreset": "背景",
+        "user_backgroundimage": "背景画像（選ぶと「背景」より優先）",
+        "user_groupfilters": "背景画像のフィルター",
+        "user_filterfade": "色あせ",
+        "user_filtermono": "モノクロ",
+        "user_filterdim": "暗く",
+        "user_filtervignette": "周辺を暗く",
+        "user_filtergrain": "粒子",
+        "user_grouplayout": "配置とサイズ",
+        "user_locklayout": "配置とサイズを固定",
+        "user_resetlayout": "切り替えると配置とサイズをリセット",
+        "user_calendarrange_today": "今日",
+        "user_calendarrange_3days": "3日間",
+        "user_calendarrange_week": "1週間",
+        "user_calendarrange_month": "月",
+        "user_calendarrange_schedule": "スケジュール",
+        "user_themepreset_gunmetal": "ガンメタル",
+        "user_themepreset_enamel": "琺瑯",
+        "user_bgpreset_foundry": "鋳造所",
+        "user_bgpreset_blueprint": "青焼き図面",
+        "user_bgpreset_plaster": "古い漆喰"
+      },
+      "en-us": {
+        "user_icalurl": "Google Calendar iCal URL (secret address)",
+        "user_showhelp": "Show how to use",
+        "user_groupwidgets": "Widgets to show",
+        "user_showclock": "Clock",
+        "user_showcalendar": "Calendar",
+        "user_showmedia": "Media",
+        "user_groupcalendar": "Calendar",
+        "user_calendarrange": "View",
+        "user_refreshminutes": "Update interval (minutes)",
+        "user_groupdesign": "Widget appearance",
+        "user_themepreset": "Theme",
+        "user_paneltransparency": "Background transparency (%)",
+        "user_panelblur": "Blur behind widgets (%, visible with higher transparency)",
+        "user_textshadow": "Text shadow",
+        "user_groupbackground": "Wallpaper background",
+        "user_bgpreset": "Background",
+        "user_backgroundimage": "Background image (replaces “Background”)",
+        "user_groupfilters": "Background image filters",
+        "user_filterfade": "Faded",
+        "user_filtermono": "Monochrome",
+        "user_filterdim": "Darken",
+        "user_filtervignette": "Vignette",
+        "user_filtergrain": "Grain",
+        "user_grouplayout": "Position and size",
+        "user_locklayout": "Lock position and size",
+        "user_resetlayout": "Toggle to reset position and size",
+        "user_calendarrange_today": "Today",
+        "user_calendarrange_3days": "3 Days",
+        "user_calendarrange_week": "Week",
+        "user_calendarrange_month": "Month",
+        "user_calendarrange_schedule": "Schedule",
+        "user_themepreset_gunmetal": "Gunmetal",
+        "user_themepreset_enamel": "Enamel",
+        "user_bgpreset_foundry": "Foundry",
+        "user_bgpreset_blueprint": "Blueprint",
+        "user_bgpreset_plaster": "Old plaster"
+      },
+      "zh-chs": {
+        "user_icalurl": "Google 日历的 iCal 网址（私密地址）",
+        "user_showhelp": "显示使用说明",
+        "user_groupwidgets": "显示的小组件",
+        "user_showclock": "时钟",
+        "user_showcalendar": "日程",
+        "user_showmedia": "媒体",
+        "user_groupcalendar": "日程",
+        "user_calendarrange": "显示范围",
+        "user_refreshminutes": "更新间隔（分钟）",
+        "user_groupdesign": "小组件外观",
+        "user_themepreset": "主题",
+        "user_paneltransparency": "背景透明度（%）",
+        "user_panelblur": "背后模糊（%，提高透明度后可见）",
+        "user_textshadow": "文字阴影",
+        "user_groupbackground": "壁纸背景",
+        "user_bgpreset": "背景",
+        "user_backgroundimage": "背景图片（选择后优先于“背景”）",
+        "user_groupfilters": "背景图片滤镜",
+        "user_filterfade": "褪色",
+        "user_filtermono": "黑白",
+        "user_filterdim": "变暗",
+        "user_filtervignette": "暗角",
+        "user_filtergrain": "颗粒",
+        "user_grouplayout": "位置和大小",
+        "user_locklayout": "锁定位置和大小",
+        "user_resetlayout": "切换此项可重置位置和大小",
+        "user_calendarrange_today": "今天",
+        "user_calendarrange_3days": "3天",
+        "user_calendarrange_week": "1周",
+        "user_calendarrange_month": "月",
+        "user_calendarrange_schedule": "日程列表",
+        "user_themepreset_gunmetal": "枪灰",
+        "user_themepreset_enamel": "搪瓷",
+        "user_bgpreset_foundry": "铸造厂",
+        "user_bgpreset_blueprint": "蓝图",
+        "user_bgpreset_plaster": "旧灰泥"
+      },
+      "ko-kr": {
+        "user_icalurl": "Google 캘린더 iCal URL(비공개 주소)",
+        "user_showhelp": "사용 방법 표시",
+        "user_groupwidgets": "표시할 위젯",
+        "user_showclock": "시계",
+        "user_showcalendar": "일정",
+        "user_showmedia": "미디어",
+        "user_groupcalendar": "일정",
+        "user_calendarrange": "표시 범위",
+        "user_refreshminutes": "업데이트 간격(분)",
+        "user_groupdesign": "위젯 모양",
+        "user_themepreset": "테마",
+        "user_paneltransparency": "배경 투명도(%)",
+        "user_panelblur": "뒤쪽 흐림(%, 투명도를 높이면 보임)",
+        "user_textshadow": "글자 그림자",
+        "user_groupbackground": "배경화면 배경",
+        "user_bgpreset": "배경",
+        "user_backgroundimage": "배경 이미지(선택하면 ‘배경’보다 우선)",
+        "user_groupfilters": "배경 이미지 필터",
+        "user_filterfade": "빛바램",
+        "user_filtermono": "흑백",
+        "user_filterdim": "어둡게",
+        "user_filtervignette": "비네팅",
+        "user_filtergrain": "그레인",
+        "user_grouplayout": "위치와 크기",
+        "user_locklayout": "위치와 크기 고정",
+        "user_resetlayout": "전환하면 위치와 크기 초기화",
+        "user_calendarrange_today": "오늘",
+        "user_calendarrange_3days": "3일",
+        "user_calendarrange_week": "1주",
+        "user_calendarrange_month": "월",
+        "user_calendarrange_schedule": "일정 목록",
+        "user_themepreset_gunmetal": "건메탈",
+        "user_themepreset_enamel": "법랑",
+        "user_bgpreset_foundry": "주조소",
+        "user_bgpreset_blueprint": "청사진",
+        "user_bgpreset_plaster": "오래된 회벽"
+      }
+    }
+  }
+}

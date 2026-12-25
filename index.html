@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="gunmetal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallpaper</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <!-- Wallpaper Engineの初回通知を逃さないよう、最初に同期で読み込む -->
+  <script src="src/adapters/wallpaperBridge.js"></script>
+</head>
+<body>
+  <div id="background" class="background" data-preset="foundry"></div>
+  <div class="grain"></div>
+  <div class="image-overlay"></div>
+
+  <main id="stage" class="stage">
+    <section id="clock" class="widget clock" data-i18n-label="clock">
+      <div class="clock__date"><span data-clock-date></span><span data-clock-weekday></span></div>
+      <div class="clock__face">
+        <span class="clock__time" data-clock-time></span>
+        <span class="clock__seconds" data-clock-seconds></span>
+      </div>
+    </section>
+
+    <section id="calendar" class="widget calendar" data-scale-by="height" data-i18n-label="calendar">
+      <header class="widget__header">
+        <div class="calendar__title">
+          <h2 data-calendar-heading></h2>
+          <div class="calendar__nav" role="group" data-i18n-label="calendarNav" data-calendar-nav>
+            <button type="button" class="icon-button" data-i18n-label="calendarPrevious" data-calendar-previous><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="icon-button" data-i18n-label="calendarHome" data-calendar-home><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></button>
+            <button type="button" class="icon-button" data-i18n-label="calendarNext" data-calendar-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="segmented" role="group" data-i18n-label="calendarRanges" data-calendar-ranges></div>
+      </header>
+      <p class="calendar__notice" data-calendar-notice hidden></p>
+      <div class="calendar__body" data-calendar-body></div>
+    </section>
+
+    <section id="media" class="widget media" data-i18n-label="media">
+      <div class="media__art" data-media-art></div>
+      <div class="media__info">
+        <span class="media__state" data-media-state></span>
+        <button type="button" class="icon-button media__toggle" data-media-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+        <h2 class="media__title" data-media-title></h2>
+        <p class="media__artist" data-media-artist></p>
+        <div class="media__timeline" data-media-timeline hidden>
+          <div class="media__track"><div class="media__bar" data-media-bar></div></div>
+          <div class="media__times"><span data-media-position></span><span data-media-duration></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 設定が届くまでは隠しておき、オフにしている場合に一瞬表示されるのを防ぐ -->
+    <section id="help" class="widget help" data-i18n-label="help" hidden>
+      <header class="widget__header"><h2 data-i18n="help"></h2><p class="help__lead" data-i18n="helpLead"></p></header>
+      <dl class="help__list">
+        <dt data-i18n="helpCalendarUrl"></dt><dd data-i18n="helpCalendarUrlText"></dd>
+        <dt data-i18n="helpShow"></dt><dd data-i18n="helpShowText"></dd>
+        <dt data-i18n="helpWidgets"></dt><dd data-i18n="helpWidgetsText"></dd>
+        <dt data-i18n="helpCalendar"></dt><dd data-i18n="helpCalendarText"></dd>
+        <dt data-i18n="helpDesign"></dt><dd data-i18n="helpDesignText"></dd>
+        <dt data-i18n="helpBackground"></dt><dd data-i18n="helpBackgroundText"></dd>
+        <dt data-i18n="helpFilters"></dt><dd data-i18n="helpFiltersText"></dd>
+        <dt data-i18n="helpLayout"></dt><dd data-i18n="helpLayoutText"></dd>
+      </dl>
+      <p class="help__note" data-i18n="helpNote"></p>
+      <p class="help__credit">Contact: x.com/60_2F</p>
+    </section>
+  </main>
+
+  <aside id="dev-panel" class="dev-panel" aria-label="確認用パネル" hidden></aside>
+
+  <script src="src/mocks/mockData.js"></script>
+  <script src="src/mocks/devPanel.js"></script>
+  <script src="src/modules/i18n.js"></script>
+  <script src="src/modules/storage.js"></script>
+  <script src="src/modules/clock.js"></script>
+  <script src="src/modules/background.js"></script>
+  <script src="src/modules/media.js"></script>
+  <script src="src/modules/icalParser.js"></script>
+  <script src="src/modules/calendarFeed.js"></script>
+  <script src="src/modules/eventTooltip.js"></script>
+  <script src="src/modules/calendarSchedule.js"></script>
+  <script src="src/modules/calendar.js"></script>
+  <script src="src/modules/layoutManager.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
