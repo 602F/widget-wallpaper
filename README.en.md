@@ -4,7 +4,7 @@
 
 A wallpaper for [Wallpaper Engine](https://www.wallpaperengine.io/) that puts a clock, your Google Calendar events and the media you are playing on your desktop.
 
-![Example of the wallpaper, shown in Japanese](preview.jpg)
+![Example of the wallpaper, shown in Japanese](docs/screenshot.jpg)
 
 - **Clock**: shows the date, day of the week and time.
 - **Calendar**: shows your Google Calendar events by day, 3 days, week or month, or as a schedule.

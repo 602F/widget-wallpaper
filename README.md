@@ -4,7 +4,7 @@
 
 時計、Googleカレンダーの予定、再生中のメディアをデスクトップに表示する、[Wallpaper Engine](https://www.wallpaperengine.io/) 用の壁紙です。
 
-![壁紙の表示例](preview.jpg)
+![壁紙の表示例](docs/screenshot.jpg)
 
 - **時計**: 日付、曜日、時刻を表示します。
 - **予定**: Googleカレンダーの予定を「今日」「3日間」「1週間」「月」「スケジュール」で表示します。
