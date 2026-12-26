@@ -26,7 +26,7 @@ The wallpaper is available in English, Japanese, Simplified Chinese and Korean. 
 ### From the Steam Workshop (recommended)
 
 1. Open the [Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3863221333) and click **Subscribe**.
-2. In Wallpaper Engine, open **Installed** and select "Widget Wallpaper - Clock, Google Calendar & Media".
+2. In Wallpaper Engine, open **Installed** and select the wallpaper. Its name starts with "Widget Wallpaper" or "ウィジェット壁紙".
 
 Steam installs updates automatically.
 

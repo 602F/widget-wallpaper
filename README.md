@@ -24,7 +24,7 @@
 ### Steamワークショップから入れる（おすすめ）
 
 1. [Steamワークショップのページ](https://steamcommunity.com/sharedfiles/filedetails/?id=3863221333)を開き、「サブスクライブ」を押します。
-2. Wallpaper Engineの「インストール済み」で「Widget Wallpaper - Clock, Google Calendar & Media」を選びます。
+2. Wallpaper Engineの「インストール済み」で「ウィジェット壁紙」または「Widget Wallpaper」から始まる名前の壁紙を選びます。
 
 更新があると、Steamが自動で新しい版にします。
 
