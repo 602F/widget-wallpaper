@@ -282,7 +282,7 @@ ol, ul { list-style: none; }
 /* 24時間のタイムライン */
 .timeline {
   display: grid;
-  grid-template-columns: 3.24em repeat(var(--days), minmax(0, 1fr));
+  grid-template-columns: minmax(3.24em, max-content) repeat(var(--days), minmax(0, 1fr)); /* 「終日」の文字が長い言語では、その分だけ広げる */
   grid-template-rows: auto auto minmax(0, 1fr);
   height: 100%;
   padding: 0.6rem 0;
@@ -292,7 +292,7 @@ ol, ul { list-style: none; }
 .timeline__weekday { color: var(--color-muted); }
 .is-today .timeline__number, .is-today .timeline__weekday { color: var(--color-accent); }
 .timeline__all-day { min-width: 0; padding: 0 0.15rem; }
-.timeline__all-day-label { padding: 0.15rem 0.6rem 0 0; color: var(--color-muted); font-size: var(--text-small); text-align: right; }
+.timeline__all-day-label { padding: 0.15rem 0.6rem 0 0; white-space: nowrap; color: var(--color-muted); font-size: var(--text-small); text-align: right; }
 
 .timeline__hours, .timeline__lines, .timeline__day { position: relative; grid-row: 3; margin-top: 0.9rem; }
 .timeline__hours { grid-column: 1; }
