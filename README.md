@@ -164,7 +164,7 @@ python -m http.server 8000
 
 「確認用パネル」から、テーマや通信エラーなどの表示を切り替えられます。パネルの文言は、ブラウザの言語で表示されます。`http://localhost:8000/?panel=0` を開くと、パネルを隠せます。
 
-変更をWallpaper Engineに反映するには、`tools\install-wallpaper.ps1` をもう一度実行します。
+変更をWallpaper Engineに反映するには、`tools\install-wallpaper.ps1` をもう一度実行します。Wallpaper Engineに保存されているiCal URLは、コピーの後に自動で送り直します。
 
 仕様は [SPEC.md](SPEC.md) にまとめています。
 

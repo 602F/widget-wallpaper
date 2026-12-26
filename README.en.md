@@ -162,7 +162,7 @@ python -m http.server 8000
 
 Use the **Preview panel** on the screen to switch the language, the theme and states such as connection errors. The panel itself is shown in the language of your browser. To hide the panel, open `http://localhost:8000/?panel=0`.
 
-To apply your changes to Wallpaper Engine, run `tools\install-wallpaper.ps1` again.
+To apply your changes to Wallpaper Engine, run `tools\install-wallpaper.ps1` again. After copying, the script automatically reapplies the iCal URL saved in Wallpaper Engine.
 
 The specification is in [SPEC.md](SPEC.md) (in Japanese).
 
